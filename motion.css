@@ -1,0 +1,39 @@
+/* A static poster stays in place until the horizon and the projected case are ready. */
+.orbit .plate,.orbit .layer,.orbit .face,.orbit .tape,.orbit .streaks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.orbit .layer{opacity:0}
+.orbit.ready .layer{opacity:1}
+.orbit.ready>.scene,.orbit.ready>.emblem,.orbit.ready>.flare{visibility:hidden}
+.art.orbit{animation:none}
+.orbit .plate{transform-origin:49% 70%;will-change:transform}
+.orbit .face{background:url(assets/orbit.webp) 0 0/100% 100% no-repeat;transform-origin:0 0;will-change:transform}
+.orbit .face .emblem{opacity:1}
+.orbit .tape{overflow:visible}
+.orbit .glint{position:absolute;aspect-ratio:1;width:13%;transform:translate(-50%,-50%);mix-blend-mode:screen;pointer-events:none;
+  background:radial-gradient(circle,#fff 0%,#fffff4 1%,#ffe39eda 2%,#ffc26b6b 6%,#ff7b232a 20%,transparent 65%)}
+.glint:after,.glint:before{content:'';position:absolute;inset:48.6% -30%;background:radial-gradient(ellipse,#fff,#ffdf81aa 12%,#ff941c55 27%,transparent 70%)}
+.glint:after{transform:rotate(78deg) scaleX(.24)}
+.glint.cool{filter:hue-rotate(174deg) saturate(.87)}
+.orbit .sheen{position:absolute;inset:0;mix-blend-mode:screen;will-change:transform;background:linear-gradient(112deg,transparent 36%,#feeec509 40%,#fff5dc33 43%,#fff7dd08 44%,transparent 45%,#ffebb80d 46%,transparent 52%)}
+.spindle{position:absolute;aspect-ratio:1;transform-origin:center;border-radius:100%;overflow:hidden;mask-image:radial-gradient(closest-side,transparent 60%,#000 66%,#000 91%,transparent 99%)}
+.spindle:before{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#483224 0deg,#302317 3deg,#604635 7deg,#fbd7ac 10deg,#ffecd1 12deg,#a2835c 14deg,#483224 15deg);animation:reel 10s linear infinite}
+.spindle:after{content:'';position:absolute;inset:0;background:linear-gradient(65deg,#0b141fef 16%,#362722c9 33%,transparent 69%,#ffe6b765),radial-gradient(closest-side,transparent 66%,#493221 70%,transparent 80%,#ebe3d5a1 93%,#170e05)}
+.spindle.b:before{animation-duration:12.3s}
+@keyframes reel{to{transform:rotate(1turn)}}
+.orbit .glass{position:absolute;inset:0;clip-path:polygon(51% 47%,61.65% 38.4%,59.55% 59.3%,51.6% 62.6%,50% 59%,50% 48%,78% 28.5%,86% 23%,88% 30%,87% 45%,76.6% 50%,78% 28.5%,50% 48%);overflow:hidden}
+.rail{display:flex;align-items:center;gap:clamp(14px,1.8vw,32px)}
+#motion{border:1px solid #ffffff55;width:37px;height:37px;color:white;display:grid;place-items:center;border-radius:50%;background:#0003;transition:border-color .2s}
+#motion:hover{border-color:white}
+#motion svg{width:15px;height:15px;stroke:none;fill:currentColor}
+#motion[aria-pressed=false] svg:last-child,#motion[aria-pressed=true] svg:first-child{display:none}
+.shot:not(.live) *,.frozen *,.frozen *:before,.frozen *:after,.away .visual *,.away .visual *:before{animation-play-state:paused!important}
+.frozen .shot,.frozen .artwork,.frozen .thumbnail img,.frozen .clip{transition:none!important}
+.frozen{scroll-behavior:auto}
+.clip{pointer-events:none;height:100%;width:100%;position:absolute;inset:0;object-fit:cover;object-position:70% 50%;opacity:0;transition:opacity .55s}
+.world .clip{z-index:-1}
+.clip.playing{opacity:1}
+.shot .clip{mask-image:linear-gradient(90deg,transparent 7%,#000 57%)}
+.hero .sweep{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 25%,#ff982611 41%,#ffe3bd32 47%,#fff7d473 48%,#8dcbff22 49%,transparent 61%);mix-blend-mode:screen}
+h1>span{display:inline-block}
+@media(max-width:760px){.rail{gap:15px}#motion{height:33px;width:33px}.shot .clip{mask-image:none}.shot .art:not(.orbit){mask-image:linear-gradient(to bottom,transparent,#000 13%,#000 85%,transparent)}}
+@media(max-width:405px){.tracks button{width:19px}.scene-controls,.rail{gap:8px}.tracks{margin-left:3px}.rail #ambience{gap:6px}.scene-controls .round{width:35px;height:35px}}
+@media(max-width:360px){.rail #sound{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(100%)}}

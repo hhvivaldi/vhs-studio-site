@@ -50,7 +50,7 @@ function showScene(index,transition=true) {
   feature.querySelector('span').textContent=tr(scene?'discover':'intro');
   feature.querySelector('small').hidden=scene!==0;
   feature.querySelector('svg').style.display=scene?'none':'';
-  if(transition) anim($('.copy'),[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:480,easing:'ease-out'});
+  if(transition) hero.dispatchEvent(new CustomEvent('scenechange'));
 }
 $('#prev').onclick=()=>showScene(scene-1);
 $('#next').onclick=()=>showScene(scene+1);
@@ -115,6 +115,7 @@ function setLanguage(i){
   $$('#languages button').forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)));
   $('#selection').innerHTML=films.map((film,n)=>`<button class="film" data-film="${n}" aria-haspopup="dialog"><span class="thumbnail"><img loading="lazy" src="assets/${film.cover}.webp" width="420" height="747" alt=""><span class="round">${playIcon}</span><span class="duration">${film.time}</span></span><span><h3>${film.title[i]}</h3><p>VHS Pixel · ${tr('es')}</p></span></button>`).join('');
   showScene(scene,false);setSound();navState();
+  hero.dispatchEvent(new CustomEvent("languagechange"));
 }
 $$('#languages button').forEach((el,i)=>el.onclick=()=>{
   setLanguage(i);languageMenu(false);$('#lang').focus();
@@ -137,7 +138,7 @@ function display(type,body) {
 }
 function intro(){
   display('reel',`<span id="modal-title" hidden>${tr('video')}</span><video src="assets/ident.mp4" controls playsinline preload="auto" aria-label="${tr('video')}" poster="assets/cover.jpg"></video>`);
-  $('video').play().catch(()=>{});
+  panel.querySelector('video').play().catch(()=>{});
 }
 function external(href,txt){return `<a href="${href}" target="_blank" rel="noopener noreferrer">${txt}</a>`}
 function channel(name){
@@ -170,28 +171,3 @@ $('#copy').onclick=async()=>{
   clearTimeout(copyTimer);copyTimer=setTimeout(()=>$('#copied').textContent='',2500);
 };
 setLanguage(language);
-// Depth-dependent particles stay clear of the text and stop when the stage is out of view.
-const dust=$('#dust'),ctx=dust.getContext('2d');
-const particles=Array.from({length:92},()=>({x:Math.random(),y:Math.random(),z:.25+Math.random()*.75,phase:Math.random()*6.28}));
-let onscreen=false,frame=0,lastPaint=0;
-function resizeDust(){dust.width=Math.round(dust.clientWidth*Math.min(devicePixelRatio,2));dust.height=Math.round(dust.clientHeight*Math.min(devicePixelRatio,2))}
-function draw(t){
-  if(!onscreen||reduce.matches||document.hidden)return;
-  frame=requestAnimationFrame(draw);if(t-lastPaint<32)return;lastPaint=t;
-  const w=dust.width,h=dust.height;
-  ctx.clearRect(0,0,w,h);
-  for(const p of particles){
-    const x=(p.x+.000006*t*p.z)%1,y=(p.y+1-(.000017*t*p.z)%1)%1;
-    const r=(.35+p.z*.8)*Math.min(1.7,w/1280);
-    ctx.globalAlpha=(.28+.18*Math.sin(t*.001+p.phase))*p.z*(x<.3?.5:1);
-    ctx.fillStyle=p.phase<4?'#ffbc5f':'#eefaff';
-    ctx.beginPath();ctx.arc(w*x,h*y,r,0,Math.PI*2);ctx.fill();
-  }
-}
-function restart(){cancelAnimationFrame(frame);resizeDust();draw(performance.now())}
-if(ctx && 'IntersectionObserver' in window){
-  new IntersectionObserver(([entry])=>{onscreen=entry.isIntersecting;restart()}).observe(hero);
-  window.addEventListener('resize',restart);
-  document.addEventListener('visibilitychange',restart);
-  reduce.addEventListener?.('change',restart);
-}

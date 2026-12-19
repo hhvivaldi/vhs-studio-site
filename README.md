@@ -8,6 +8,7 @@ Site do VHS Studio, com VHS Atlas e VHS Pixel. O código de produção fica na r
 - **Curtas** — Em `films`, defina o ID do YouTube, o código do Reel, a duração e os títulos nos três idiomas. Adicione a capa em `assets` com o nome de `cover` e a extensão `.webp`.
 - **Contato** — Atualize o texto e o destino de `mailto` em [index.html](index.html). O botão de cópia usa o mesmo endereço.
 - **Abertura** — A vinheta está em [assets/ident.mp4](assets/ident.mp4). Ao trocar o vídeo, atualize a duração no botão. A trilha ambiente é `assets/ambience.m4a`.
+- **Movimento** — [motion.js](motion.js) e [motion.css](motion.css) controlam a câmera, a fita e as transições. As prévias silenciosas dos canais ficam em `assets/atlas-loop.mp4` e `assets/pixel-loop.mp4`. O site respeita a preferência de movimento reduzido do dispositivo.
 - **Identidade visual** — [style.css](style.css) contém as regras de layout. As fontes DM Sans e Bebas Neue e suas respectivas licenças ficam em `assets`.
 
 Para testar localmente, execute `python -m http.server 8080 --bind 127.0.0.1` na raiz e abra [localhost](http://127.0.0.1:8080/). O site dispensa compilação. Preserve `CNAME` e `.nojekyll` ao atualizar.
