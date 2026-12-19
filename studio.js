@@ -143,7 +143,7 @@ function intro(){
 function external(href,txt){return `<a href="${href}" target="_blank" rel="noopener noreferrer">${txt}</a>`}
 function channel(name){
   const atlas=name==='atlas';
-  const actions=atlas?`<button data-intro>${tr('intro')}</button>`:
+  const actions=atlas?`${external('https://www.youtube.com/@VHSAtlasTV','YouTube')}<button data-intro>${tr('intro')}</button>`:
     `<button data-selection>${tr('selected')}</button>${external('https://vhspixel.com/',tr('website'))}${external('https://www.youtube.com/@vhspixel','YouTube')}${external('https://www.instagram.com/vhs.pixel/','Instagram')}${external('https://www.tiktok.com/@vhs.pixel','TikTok')}`;
   display('detail',`<img alt="" src="assets/${name}.webp"><article><div class="subline">${tr(name+'Type')}${atlas?' · '+tr('inprod'):''}</div><h2 id="modal-title">VHS ${atlas?'Atlas':'Pixel'}</h2><p>${tr(name+'Text')}</p><div class="network">${actions}</div></article>`);
 }
