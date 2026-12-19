@@ -10,6 +10,7 @@ const words = {
   contact:['Contact','Contacto','Contato'], touch:['Get in touch','Contacto','Fale conosco'], language:['Language','Idioma','Idioma'], menu:['Menu','Menú','Menu'],
   our:['Our channels','Nuestros canales','Nossos canais'], discover:['Explore channel','Explorar canal','Explorar canal'],
   atlasType:['Geography & history','Geografía e historia','Geografia e história'],pixelType:['Science in pixel art','Ciencia en pixel art','Ciência em pixel art'],
+  atlasTrailer:['Watch Atlas trailer','Ver tráiler de Atlas','Assistir ao trailer do Atlas'],
   intro:['Play studio intro','Ver presentación','Ver vinheta'],prev:['Previous scene','Escena anterior','Cena anterior'],next:['Next scene','Siguiente escena','Próxima cena'],
   off:['Sound off','Sin sonido','Som desligado'], on:['Sound on','Con sonido','Som ligado'],
   selected:['Selected shorts','Cortos destacados','Curtas em destaque'],all:['More on YouTube','Más en YouTube','Mais no YouTube'],es:['Spanish','Español','Espanhol'],
@@ -143,7 +144,7 @@ function intro(){
 function external(href,txt){return `<a href="${href}" target="_blank" rel="noopener noreferrer">${txt}</a>`}
 function channel(name){
   const atlas=name==='atlas';
-  const actions=atlas?`${external('https://www.youtube.com/@VHSAtlasTV','YouTube')}<button data-intro>${tr('intro')}</button>`:
+  const actions=atlas?`${external('https://youtu.be/IqPGHnAiGFc',tr('atlasTrailer'))}${external('https://www.youtube.com/@VHSAtlasTV','YouTube')}${external('https://www.instagram.com/vhsatlastv/','Instagram')}${external('https://www.tiktok.com/@vhspixel.old','TikTok')}`:
     `<button data-selection>${tr('selected')}</button>${external('https://vhspixel.com/',tr('website'))}${external('https://www.youtube.com/@vhspixel','YouTube')}${external('https://www.instagram.com/vhs.pixel/','Instagram')}${external('https://www.tiktok.com/@vhs.pixel','TikTok')}`;
   display('detail',`<img alt="" src="assets/${name}.webp"><article><div class="subline">${tr(name+'Type')}${atlas?' · '+tr('inprod'):''}</div><h2 id="modal-title">VHS ${atlas?'Atlas':'Pixel'}</h2><p>${tr(name+'Text')}</p><div class="network">${actions}</div></article>`);
 }
